@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b2b">
+<title>Карта миссии</title>
+<meta name="description" content="Карта миссии: цель, кто выполняет, ставки, срок, как поймём, что победили, и связь с уроками. Майндкарта для игрового проекта.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317104a'/%3E%3Cpath d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../builder.css?v=20261222">
+<link rel="stylesheet" href="base.css?v=20261222">
+<link rel="stylesheet" href="map.css?v=20261222">
+</head>
+<body>
+<a class="skip" href="#map">К карте</a>
+<div class="starfield" aria-hidden="true"></div>
+
+<main class="page">
+  <div data-builder-nav="mission"></div>
+  <header class="top">
+    <div class="top-text">
+      <p class="eyebrow">Быстрая прокачка</p>
+      <h1>Карта <span class="gold">миссии</span></h1>
+      <p class="lead">Соберите миссию проекта на одной карте: цель, кто её выполняет, ставки, срок, победа и шаги по урокам. Всё хранится в вашем браузере.</p>
+    </div>
+    <div class="top-hero"><img id="heroImg" src="img/hero.jpg" width="800" height="600" alt="Героиня с радужными волосами держит список с галочками"></div>
+  </header>
+
+  <section class="world" id="worldBox" aria-label="Мир проекта" hidden>
+    <span class="world-label">Мир проекта</span>
+    <p class="world-name" id="worldName"></p>
+    <p class="world-note">Название взято из Карты сеттинга (только чтение, здесь его не изменить).</p>
+  </section>
+
+  <section class="switcher" aria-label="Миссии">
+    <span class="sw-label" id="swLabel">Миссии</span>
+    <div class="tabs" id="tabs" role="group" aria-labelledby="swLabel"></div>
+  </section>
+
+  <section class="toolbar" aria-label="Действия с миссиями">
+    <button type="button" class="btn primary" id="btnNew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Новая миссия</button>
+    <button type="button" class="btn" id="btnDup">Дублировать</button>
+    <button type="button" class="btn" id="btnExample">Заполнить примером</button>
+    <button type="button" class="btn ghost" id="btnDel">Удалить миссию</button>
+  </section>
+
+  <section class="example-banner" id="exampleBanner" hidden>
+    <p><b>Это пример.</b> Выдуманная миссия в Winter Wish Hotel, а не данные вашего проекта. Замените поля своими или удалите миссию.</p>
+    <button type="button" class="link-btn" id="btnHideExample">Скрыть пояснение</button>
+  </section>
+
+  <section class="progress" id="progress" aria-label="Прогресс">
+    <ul class="stats">
+      <li><b id="stFilled">0</b><span>веток из 6 заполнено</span></li>
+      <li><b id="stRoles">0</b><span>ролей в миссии</span></li>
+      <li><b id="stSteps">1</b><span>уроков в лесенке</span></li>
+    </ul>
+    <div class="bar" role="progressbar" aria-label="Заполненные ветки" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="barFill"></i></div>
+    <p class="bar-text" id="barText">Начните с цели миссии</p>
+  </section>
+
+  <section class="done" id="done" hidden aria-live="polite">
+    <div class="done-text">
+      <h2>Карта собрана!</h2>
+      <p>Все шесть веток заполнены: у миссии есть цель, команда, ставки, срок, победа и шаги по урокам.</p>
+    </div>
+    <img class="done-hero" src="img/done.jpg" width="560" height="504" alt="Героиня радостно машет рукой">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </section>
+
+  <section class="map" id="map" aria-label="Карта миссии">
+    <svg class="links" id="links" aria-hidden="true" focusable="false"></svg>
+
+    <div class="center" id="center">
+      <span class="c-lbl">Миссия</span>
+      <span class="c-sub">название редактируется</span>
+      <textarea id="mName" rows="2" maxlength="120" aria-label="Название миссии" placeholder="Назовите миссию"></textarea>
+    </div>
+
+    <article class="branch b-goal" id="br-goal" style="--c:#ffd166;--cg:rgba(255,209,102,.28)">
+      <header class="b-head"><span class="b-ico" aria-hidden="true">🎯</span><div><h2>Цель</h2><p class="b-hint" id="h-goal">что нужно сделать в мире проекта (не тема урока, а дело)</p></div></header>
+      <textarea id="f-goal" rows="3" maxlength="400" aria-label="Цель" aria-describedby="h-goal" placeholder="что нужно сделать в мире проекта (не тема урока, а дело)"></textarea>
+      <div class="ex" id="ex-goal" aria-label="Примеры для цели"></div>
+    </article>
+
+    <article class="branch b-who" id="br-who" style="--c:#f08cff;--cg:rgba(240,140,255,.28)">
+      <header class="b-head"><span class="b-ico" aria-hidden="true">🦸</span><div><h2>Кто</h2><p class="b-hint" id="h-who">роли из шага 3, которые выполняют миссию</p></div></header>
+      <div class="roles-bar">
+        <span class="roles-count" id="rolesCount" aria-live="polite">Выбрано ролей: 0</span>
+        <button type="button" class="btn small" id="btnPullPg" hidden>Взять роли класса из Паспорта героя</button>
+      </div>
+      <div class="roles" id="roles" role="group" aria-label="Роли из Паспорта героя"></div>
+      <div class="custom-row">
+        <input type="text" id="customRole" maxlength="40" autocomplete="off" aria-label="Своя роль" placeholder="своя роль, например «Главный по ёлке»">
+        <button type="button" class="btn small" id="btnAddCustom">Добавить</button>
+      </div>
+      <div class="custom-list" id="customList" aria-label="Свои роли"></div>
+    </article>
+
+    <article class="branch b-stakes" id="br-stakes" style="--c:#ff9a4a;--cg:rgba(255,154,74,.28)">
+      <header class="b-head"><span class="b-ico" aria-hidden="true">⚠️</span><div><h2>Ставки</h2><p class="b-hint" id="h-stakes">что случится, если не успеть или не справиться</p></div></header>
+      <textarea id="f-stakes" rows="3" maxlength="400" aria-label="Ставки" aria-describedby="h-stakes" placeholder="что случится, если не успеть или не справиться"></textarea>
+      <div class="ex" id="ex-stakes" aria-label="Примеры для ставок"></div>
+    </article>
+
+    <article class="branch b-dl" id="br-dl" style="--c:#7ad7f0;--cg:rgba(122,215,240,.28)">
+      <header class="b-head"><span class="b-ico" aria-hidden="true">⏳</span><div><h2>Срок</h2><p class="b-hint" id="h-dl">к какому уроку или дате всё решается (финал серии)</p></div></header>
+      <div class="pair">
+        <label><span class="lbl">Финальный урок №</span><input type="number" id="f-finalno" min="1" max="99" inputmode="numeric" placeholder="по лесенке"></label>
+        <label><span class="lbl">Дата финала</span><input type="date" id="f-date"></label>
+      </div>
+      <label><span class="lbl">Когда всё решается</span><textarea id="f-dlnote" rows="2" maxlength="200" aria-describedby="h-dl" placeholder="к какому уроку или дате всё решается (финал серии)"></textarea></label>
+      <p class="dl-sum" aria-live="polite"><b id="dlMain">Финал: урок 1</b><span id="dlSub">Уроков в лесенке: 1</span></p>
+      <div class="ex" id="ex-dl" aria-label="Примеры для срока"></div>
+    </article>
+
+    <article class="branch b-win" id="br-win" style="--c:#7fe3ab;--cg:rgba(127,227,171,.28)">
+      <header class="b-head"><span class="b-ico" aria-hidden="true">🏆</span><div><h2>Как поймём, что победили</h2><p class="b-hint" id="h-win">видимый результат (найден виновник, собран банкет, получено желание)</p></div></header>
+      <textarea id="f-win" rows="3" maxlength="400" aria-label="Как поймём, что победили" aria-describedby="h-win" placeholder="видимый результат (найден виновник, собран банкет, получено желание)"></textarea>
+      <div class="ex" id="ex-win" aria-label="Примеры победы"></div>
+    </article>
+
+    <article class="branch b-link" id="br-link" style="--c:#b79bff;--cg:rgba(183,155,255,.28)">
+      <header class="b-head"><span class="b-ico" aria-hidden="true">🪜</span><div><h2>Связь с уроками</h2><p class="b-hint" id="h-link">каждый урок приближает к цели на один шаг</p></div></header>
+      <div class="act-row"><button type="button" class="btn small" id="btnPullSv" hidden>Подтянуть уроки из Свитка</button></div>
+      <ol class="ladder" id="ladder" aria-label="Лесенка уроков"></ol>
+      <button type="button" class="btn primary add-step" id="btnAddStep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Добавить урок в лесенку</button>
+      <div class="ex" id="ex-step" aria-label="Примеры шагов"></div>
+    </article>
+  </section>
+
+  <section class="actions" aria-label="Забрать результат">
+    <h2 class="actions-title">Забрать результат</h2>
+    <div class="actions-grid">
+      <button type="button" class="btn primary pdf-btn" id="btnPrint">Печать / PDF (одна страница)</button>
+      <button type="button" class="btn" id="btnExport">Скачать JSON</button>
+      <button type="button" class="btn" id="btnImport">Загрузить JSON</button>
+      <button type="button" class="btn ghost" id="btnReset">↺ Начать заново</button>
+    </div>
+    <input type="file" id="fileImport" class="hidden-file" accept="application/json,.json" tabindex="-1" aria-label="Файл JSON">
+  </section>
+
+  <footer class="foot">
+    <p class="motto">Сначала реальные уроки, потом мир</p>
+    <p class="chan"><a href="https://t.me/game_kwest" target="_blank" rel="noopener">Геймификация без фантика / t.me/game_kwest</a></p>
+    <p class="copy">Карта миссии работает вместе с Паспортом героя и Свитком уроков, но ничего в них не меняет.</p>
+  </footer>
+</main>
+
+<div class="strip" id="strip"><span>© @gamify_guru</span><span class="sep" aria-hidden="true">·</span><span>Карта миссии</span></div>
+
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="sheet small" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h2 id="confirmTitle">Точно?</h2>
+    <p id="confirmText" class="sheet-q"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="confirmYes">Да</button>
+      <button type="button" class="btn" id="confirmNo">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+<script src="../builder.js?v=20261222"></script>
+<script src="app.js?v=20261222"></script>
+</body>
+</html>

@@ -28,7 +28,8 @@ function remove(key){if(key===MAP){const meta=data(META);if(meta.world&&meta.wor
 function data(key,p=id,def={}){return json(read(scoped(key,p)),def)}
 function name(p=id){const m=data(MAP,p);return typeof m.project==='string'&&m.project.trim()?m.project.trim():'Проект без названия'}
 function rename(value){const m=data(MAP);m.project=String(value).slice(0,80);set(MAP,JSON.stringify(m));updateSelector()}
-function link(page,p=id){const base=new URL(document.querySelector('script[src$="builder.js"]').src);return new URL((page==='home'?'index.html':page+'/index.html')+'?p='+encodeURIComponent(p),base).href}
+function baseUrl(){const s=document.querySelector('script[src*="builder.js"]');if(s&&s.src)return new URL('./',s.src);const page=document.querySelector('[data-builder-nav]')?.dataset.builderNav;return new URL(page&&page!=='home'?'../':'./',location.href)}
+function link(page,p=id){return new URL((page==='home'?'index.html':page+'/index.html')+'?p='+encodeURIComponent(p),baseUrl()).href}
 function makeProject(raw){const reg=registry();const p=uid();reg.ids.push(p);reg.active=p;for(const k of KEYS){if(raw&&typeof raw[k]==='string')write(scoped(k,p),raw[k])}write(ROOT,JSON.stringify(reg));return p}
 function archive(){const entries={};for(const k of KEYS){const v=get(k);if(v!==null)entries[k]=v}return {app:'gamify-guru-project-builder',version:1,project:name(),exported:new Date().toISOString(),data:entries}}
 function validateBackup(obj){
@@ -51,5 +52,5 @@ function nav(){
  window.addEventListener('storage',()=>updateSelector());
 }
 window.GameBuilder={get,set,remove,data,name,rename,link,makeProject,archive,validateBackup,legacy,keys:{MAP,SCROLL,META,MISSION},current:id};
-document.addEventListener('DOMContentLoaded',nav);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nav);else nav();
 })();
